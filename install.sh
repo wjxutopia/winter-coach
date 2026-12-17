@@ -24,4 +24,4 @@ rm -rf "$SKILLS_DIR/winter-coach"
 cp -R "$SRC" "$SKILLS_DIR/winter-coach"
 
 echo "已安装：$SKILLS_DIR/winter-coach"
-echo "请重启小浣熊或新开一个会话，然后试一句：我打卡 3 天了，后面漏 8 天，21 天还有戏吗？"
+echo "请重启或新开一个会话，然后试一句：我打卡 3 天了，后面漏 8 天，21 天还有戏吗？"
