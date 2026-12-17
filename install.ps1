@@ -8,22 +8,22 @@ New-Item -ItemType Directory -Path $tmp -Force | Out-Null
 
 try {
   $zip = Join-Path $tmp "repo.zip"
-  Write-Host "下载 winter-coach ..."
-  Invoke-WebRequest -Uri "https://github.com/$repo/archive/refs/heads/$branch.zip" -OutFile $zip
+  Write-Host "Downloading winter-coach ..."
+  Invoke-WebRequest -Uri "https://github.com/$repo/archive/refs/heads/$branch.zip" -OutFile $zip -UseBasicParsing
   Expand-Archive -Path $zip -DestinationPath $tmp -Force
 
   $src = Get-ChildItem -Path $tmp -Directory |
     Where-Object { Test-Path (Join-Path $_.FullName "winter-coach") } |
     Select-Object -First 1
-  if (-not $src) { throw "未在压缩包中找到 winter-coach 目录。" }
+  if (-not $src) { throw "winter-coach folder not found in archive." }
 
   New-Item -ItemType Directory -Path $skillsDir -Force | Out-Null
   $dest = Join-Path $skillsDir "winter-coach"
   if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
   Copy-Item -Recurse -Force (Join-Path $src.FullName "winter-coach") $dest
 
-  Write-Host "已安装：$dest"
-  Write-Host "请重启小浣熊或新开一个会话，然后试一句：我打卡 3 天了，后面漏 8 天，21 天还有戏吗？"
+  Write-Host "Installed: $dest"
+  Write-Host "Restart the app or open a new session, then try: I checked in 3 days, may miss 8 days; is the 21-day reward still possible?"
 }
 finally {
   if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }
