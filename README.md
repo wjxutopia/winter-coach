@@ -3,7 +3,13 @@
 > 商汤小浣熊 2026 冬季「百业千企 AI 实战季」参赛教练 Skill。
 > 个人参赛作品，非官方出品，不代表主办方口径；规则以官方页面为准。
 
-## 一句话安装
+## 傻瓜式安装（不用敲代码）
+
+把下面这一行复制给商汤小浣熊（或其他 Agent），让它自己装：
+
+> 帮我安装这个 Skill：https://github.com/wjxutopia/winter-coach 。按 README 的安装说明装好，装完确认 `~/.office-raccoon/agent/skills/winter-coach/SKILL.md` 存在，并用一句话告诉我它能做什么。
+
+## 一句话安装（自己敲命令）
 
 macOS / Linux / Git Bash：
 
@@ -18,10 +24,6 @@ irm https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.ps1 | 
 ```
 
 安装脚本会下载仓库、把 `winter-coach/` 复制到 `~/.office-raccoon/agent/skills/winter-coach`（可用环境变量 `OFFICE_RACCOON_SKILLS_DIR` 覆盖），然后提示你重启小浣熊或新开会话。
-
-## 复制给 Agent 的一行
-
-> 请安装 winter-coach Skill：运行 `curl -fsSL https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.sh | bash`（Windows 用 `irm https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.ps1 | iex`）；装好后确认 `~/.office-raccoon/agent/skills/winter-coach/SKILL.md` 存在，并试一句“我打卡 3 天了，后面漏 8 天，21 天还有戏吗？”
 
 ## 它能做什么
 
