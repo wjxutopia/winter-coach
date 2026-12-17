@@ -7,9 +7,9 @@
 
 把下面这一行复制给商汤小浣熊（或其他 Agent），让它自己装：
 
-> 帮我安装这个 Skill：https://github.com/wjxutopia/winter-coach 。按 README 的安装说明装好，装完确认 `~/.office-raccoon/agent/skills/winter-coach/SKILL.md` 存在，并用一句话告诉我它能做什么。
+> 帮我安装这个 Skill：https://github.com/wjxutopia/winter-coach 。按 README 装到你所在 Agent 的 Skill 目录（不要写死路径，按你的规范选择），装完确认 SKILL.md 已就位，并用一句话告诉我它能做什么。
 
-## 一句话安装（自己敲命令）
+## 一句话安装（小浣熊用户，自己敲命令）
 
 macOS / Linux / Git Bash：
 
@@ -23,7 +23,7 @@ Windows PowerShell：
 irm https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.ps1 | iex
 ```
 
-安装脚本会下载仓库、把 `winter-coach/` 复制到 `~/.office-raccoon/agent/skills/winter-coach`（可用环境变量 `OFFICE_RACCOON_SKILLS_DIR` 覆盖），然后提示你重启小浣熊或新开会话。
+这两个脚本默认装到小浣熊的 Skill 目录（可用 `OFFICE_RACCOON_SKILLS_DIR` 或 `SKILL_INSTALL_DIR` 覆盖）。其他 Agent 请按自己的 Skill 目录规范安装，或设置 `SKILL_INSTALL_DIR` 指向目标目录。
 
 ## 它能做什么
 
@@ -66,16 +66,16 @@ install.ps1                # Windows 安装
 
 重新运行安装命令即可覆盖更新。
 
-卸载：
+卸载（把 `<你的 Skill 目录>` 换成实际安装目录；小浣熊默认目录见安装说明）：
 
 ```bash
-rm -rf ~/.office-raccoon/agent/skills/winter-coach
+rm -rf "<你的 Skill 目录>/winter-coach"
 ```
 
 Windows PowerShell：
 
 ```powershell
-Remove-Item -Recurse -Force "$HOME\.office-raccoon\agent\skills\winter-coach"
+Remove-Item -Recurse -Force "<你的 Skill 目录>\winter-coach"
 ```
 
 ## 边界

@@ -2,7 +2,7 @@ $ErrorActionPreference = "Stop"
 
 $repo = "wjxutopia/winter-coach"
 $branch = "main"
-$skillsDir = if ($env:OFFICE_RACCOON_SKILLS_DIR) { $env:OFFICE_RACCOON_SKILLS_DIR } else { Join-Path $HOME ".office-raccoon\agent\skills" }
+$skillsDir = if ($env:OFFICE_RACCOON_SKILLS_DIR) { $env:OFFICE_RACCOON_SKILLS_DIR } elseif ($env:SKILL_INSTALL_DIR) { $env:SKILL_INSTALL_DIR } else { Join-Path $HOME ".office-raccoon\agent\skills" }
 $tmp = Join-Path $env:TEMP ("winter-coach-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tmp -Force | Out-Null
 

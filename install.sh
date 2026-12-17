@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO="wjxutopia/winter-coach"
 BRANCH="main"
-SKILLS_DIR="${OFFICE_RACCOON_SKILLS_DIR:-$HOME/.office-raccoon/agent/skills}"
+SKILLS_DIR="${OFFICE_RACCOON_SKILLS_DIR:-${SKILL_INSTALL_DIR:-$HOME/.office-raccoon/agent/skills}}"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
