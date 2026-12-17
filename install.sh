@@ -13,7 +13,7 @@ command -v tar >/dev/null 2>&1 || { echo "需要 tar，请先安装。" >&2; exi
 echo "下载 winter-coach ..."
 curl -fsSL "https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz" | tar -xz -C "$TMP_DIR"
 
-SRC="$(find "$TMP_DIR" -maxdepth 2 -type d -name winter-coach | head -n 1)"
+SRC="$(find "$TMP_DIR" -type d -name winter-coach | head -n 1)"
 if [ -z "$SRC" ]; then
   echo "未在压缩包中找到 winter-coach 目录。" >&2
   exit 1
