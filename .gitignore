@@ -4,4 +4,6 @@ Thumbs.db
 __pycache__/
 .venv/
 node_modules/
+.vscode/
+.idea/
 投稿指导*

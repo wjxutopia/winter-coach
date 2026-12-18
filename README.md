@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](#install)
 [![Agent Skill](https://img.shields.io/badge/agent-skill-8b5cf6)](#features)
-[![Status](https://img.shields.io/badge/status-v4-blue)](#update)
+[![Status](https://img.shields.io/badge/status-v4.1.0-blue)](#update)
 [![GitHub stars](https://img.shields.io/github/stars/wjxutopia/winter-coach?style=social)](https://github.com/wjxutopia/winter-coach/stargazers)
 
 [⚡ 一键安装](#install) · [✨ 能力](#features) · [🚀 使用](#usage) · [🧩 五版模板](#templates) · [🧠 工作原理](#how) · [❓ 排错](#faq) · [🛡 边界](#safety)
@@ -47,35 +47,42 @@
 
 把下面这一行复制给商汤小浣熊（或其他 Agent），让它自己装：
 
-> 帮我安装这个 Skill：https://github.com/wjxutopia/winter-coach 。按 README 装到你所在 Agent 的 Skill 目录（不要写死路径，按你的规范选择），装完确认 SKILL.md 已就位，并用一句话告诉我它能做什么。
+> 帮我安装这个 Skill 的 v4.1.0 版本：https://github.com/wjxutopia/winter-coach/tree/v4.1.0 。按该版本 README 装到你所在 Agent 的 Skill 目录（不要写死路径，按你的规范选择），装完确认 SKILL.md 已就位，并用一句话告诉我它能做什么。
 
 ### 自己敲命令（小浣熊用户）
 
 macOS / Linux / Git Bash：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/wjxutopia/winter-coach/v4.1.0/install.sh | bash
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/wjxutopia/winter-coach/v4.1.0/install.ps1 | iex
 ```
 
 这两个脚本默认装到小浣熊的 Skill 目录（可用 `OFFICE_RACCOON_SKILLS_DIR` 或 `SKILL_INSTALL_DIR` 覆盖）。其他 Agent 请按自己的 Skill 目录规范安装，或设置 `SKILL_INSTALL_DIR` 指向目标目录。
 
+安装说明：
+
+- 固定下载 **v4.1.0 标签**版本（不跟随 main），内置逐文件 SHA256 校验，校验失败会中止并回滚。
+- 覆盖安装前自动把旧目录备份为 `winter-coach.bak-<时间戳>`，装完打印实际路径与版本。
+- 一键安装会下载并执行远程脚本；介意者先 `git clone` 审查后手动复制。
+- `install.ps1` 输出为英文：为兼容 Windows PowerShell 5.1 保持纯 ASCII，属有意取舍。
+
 ### 手动安装
 
 ```bash
-git clone https://github.com/wjxutopia/winter-coach.git
+git clone --branch v4.1.0 --depth 1 https://github.com/wjxutopia/winter-coach.git
 cp -R winter-coach/winter-coach "<你的 Skill 目录>/winter-coach"
 ```
 
 Windows PowerShell：
 
 ```powershell
-git clone https://github.com/wjxutopia/winter-coach.git
+git clone --branch v4.1.0 --depth 1 https://github.com/wjxutopia/winter-coach.git
 Copy-Item -Recurse winter-coach\winter-coach "<你的 Skill 目录>\winter-coach"
 ```
 
@@ -93,8 +100,7 @@ Copy-Item -Recurse winter-coach\winter-coach "<你的 Skill 目录>\winter-coach
 | ✍️ 投稿创作辅导 | “帮我写知乎 / 小红书 / 公众号 / B站 / 其他版” | 五版模板 + 标题 3 选 1 + 真实截图清单 |
 | ✅ 提交前预审 | “这篇能交吗？” | 18 项清单逐项 ✅/❌，结论“可提交 / 需修改（N 项）” |
 | ⏰ 节奏提醒 | “这周要注意什么？” | 周切换奖池 / 额度 / 公示要点、1/10 抽奖截止、领奖 14/7 天 |
-| 🔍 溯源核验 | “官方到底怎么说的？” | 基线没有就重读官方四页面；查不到如实说，不编造 |
-| 🧩 OPC / FDE 入口 | “OPC 怎么参加？” | FAQ 级入口 + 已知限制；细节先读官方赛事页 |
+| 🔍 溯源核验 | “官方到底怎么说的？” | 基线没有就重读官方规则页/活动页/商城；查不到如实说，不编造 |
 
 <a id="usage"></a>
 
@@ -147,6 +153,7 @@ Copy-Item -Recurse winter-coach\winter-coach "<你的 Skill 目录>\winter-coach
 | `curl` / `tar` 缺失 | 先安装 curl 与 tar；Windows 用 PowerShell 脚本 |
 | PowerShell 不让执行 | 在当前会话允许脚本执行，或改用 Git Bash 的 `install.sh` |
 | 装完 Skill 不出现 | 重启或新开会话；脚本会打印实际安装路径，按路径核对 |
+| 想回退到旧版本 | 覆盖安装时旧目录已备份为 `winter-coach.bak-<时间戳>`；删除新目录后把备份改回 `winter-coach` 即可 |
 | 想装到其他 Agent | 设 `SKILL_INSTALL_DIR`，或手动复制到它的 Skill 目录 |
 | 问规则答“未找到” | 该细节官方页面未载；按提示去规则页/客服/交流群核验 |
 | 能自动打卡 / 投稿吗 | 不能；它只辅导，不代做 |
@@ -156,9 +163,19 @@ Copy-Item -Recurse winter-coach\winter-coach "<你的 Skill 目录>\winter-coach
 
 ## 🔄 更新与卸载
 
-重新运行安装命令即可覆盖更新。
+重新运行安装命令即可覆盖更新（旧目录自动备份为 `winter-coach.bak-<时间戳>`，确认新版无误后可自行删除备份）。
 
-卸载（把 `<你的 Skill 目录>` 换成实际安装目录）：
+卸载脚本（校验目录名与 SKILL.md 后才删除，防误删；支持与安装相同的目录覆盖变量）：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/wjxutopia/winter-coach/v4.1.0/uninstall.sh | bash
+```
+
+```powershell
+irm https://raw.githubusercontent.com/wjxutopia/winter-coach/v4.1.0/uninstall.ps1 | iex
+```
+
+或手动卸载（把 `<你的 Skill 目录>` 换成实际安装目录）：
 
 ```bash
 rm -rf "<你的 Skill 目录>/winter-coach"
@@ -179,7 +196,16 @@ Remove-Item -Recurse -Force "<你的 Skill 目录>\winter-coach"
 - 不承诺获奖、不编造中奖概率；评选结论只给对照标准的自查意见。
 - 真实截图、真实成果是底线；AI 生图 / 修图冒充使用记录会被取消资格并追回奖励。
 - 涉及客户、企业、个人信息请脱敏；敏感内容先获授权。
-- OPC / FDE 仅给 FAQ 级入口，详情先读官方赛事页。
+- OPC / FDE 专业赛事不在指导范围；问及时仅给官方赛事规则页链接：https://community.xiaohuanxiong.com/2026-winter/rules/competition ，细节以官方页面为准。
+
+<a id="maintenance"></a>
+
+## 🗓 维护与时效
+
+- 基线读取日期 2026-12-17；奖池、公示名单等时效性信息以官方最新公布为准，回答"当前"类问题先溯源。
+- 维护节奏：每周日核对新奖池与上一周优秀公示并更新基线（周切换点 12/21、12/28、1/4）；改动基线须附官方链接与读取日期。
+- 版本记录见 [CHANGELOG.md](CHANGELOG.md)；Skill 目录内 `VERSION` 文件标识当前版本，安装脚本会打印。
+- 挑战期 2027-01-10 结束（实战季整体至 2027-02-28）；活动结束后本仓库将加归档声明，规则以官方历史页面为准。
 
 ## 📁 项目结构
 
@@ -187,11 +213,18 @@ Remove-Item -Recurse -Force "<你的 Skill 目录>\winter-coach"
 winter-coach/
 ├── README.md                 # 你正在看的这份
 ├── LICENSE                   # MIT
-├── install.sh                # macOS / Linux 安装
+├── CHANGELOG.md              # 版本记录
+├── install.sh                # macOS / Linux 安装（固定标签 + SHA256 校验）
 ├── install.ps1               # Windows PowerShell 安装
+├── uninstall.sh              # 卸载（校验后删除）
+├── uninstall.ps1
+├── scripts/
+│   └── check-consistency.ps1 # 一致性自检（CI 同款）
+├── .github/workflows/check.yml
 └── winter-coach/
     ├── SKILL.md              # 路由与原则
     ├── README.md             # Skill 自述
+    ├── VERSION               # 版本标识
     └── references/
         ├── rules-baseline.md # 三来源规则基线
         ├── discrepancies.md  # 多来源差异表
@@ -205,12 +238,12 @@ winter-coach/
 
 - 规则页：https://community.xiaohuanxiong.com/2026-winter/rules/activity
 - 活动页：https://community.xiaohuanxiong.com/2026-winter
-- 赛事详情：https://community.xiaohuanxiong.com/2026-winter/competition
 - 坚果商城：https://community.xiaohuanxiong.com/shop?activity=2026-winter
+- 专业赛事规则（OPC/FDE 仅指引链接，不在辅导范围）：https://community.xiaohuanxiong.com/2026-winter/rules/competition
 
 ## 🤝 贡献
 
-欢迎 Issue / PR。改动规则基线时请附官方链接与读取日期；新增模板请保持“真实、可核验、不夸大”；安装脚本请同时验证 macOS / Linux 与 Windows PowerShell。
+欢迎 Issue / PR。改动规则基线时请附官方链接与读取日期；新增模板请保持“真实、可核验、不夸大”；安装脚本请同时验证 macOS / Linux 与 Windows PowerShell。改动后请运行 `pwsh scripts/check-consistency.ps1`（CI 会自动执行同款检查）。
 
 ## 📄 License
 

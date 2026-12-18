@@ -18,8 +18,9 @@
 | 投稿创作辅导 | "帮我写知乎/小红书/公众号/B站/其他版" | 五版模板（含其他通用）+标题 3 选 1+真实截图清单，对照官方评选四维 |
 | 提交前预审 | "这篇能交吗？" | 18 项清单逐项 ✅/❌，结论"可提交/需修改(N 项)" |
 | 节奏提醒 | "这周要注意什么？" | 周切换奖池/额度/公示要点、1/10 抽奖截止、领奖 14/7 天 |
-| 溯源核验 | "官方到底怎么说的？" | 基线没有就重读官方四页面；查不到如实说，不编造 |
-| OPC/FDE 入口 | "OPC 怎么参加？" | FAQ 级入口+已知限制；细节先读官方赛事页，不凭基线展开 |
+| 溯源核验 | "官方到底怎么说的？" | 基线没有就重读官方规则页/活动页/商城；查不到如实说，不编造 |
+
+OPC/FDE 专业赛事不在指导范围；问及时只给官方赛事规则链接（https://community.xiaohuanxiong.com/2026-winter/rules/competition），不展开辅导。
 
 溯源为贯穿原则，在规则问答中自动执行。
 
@@ -34,14 +35,16 @@
 macOS / Linux / Git Bash：
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/wjxutopia/winter-coach/v4.1.0/install.sh | bash
 ```
 
 Windows PowerShell：
 
 ```powershell
-irm https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/wjxutopia/winter-coach/v4.1.0/install.ps1 | iex
 ```
+
+安装固定 v4.1.0 标签版本，内置逐文件 SHA256 校验；覆盖安装前自动备份旧目录。
 
 装好后新开一个会话，试一句：
 - "我打卡 3 天了，后面可能漏 8 天，盲盒还有戏吗？"
@@ -51,8 +54,8 @@ irm https://raw.githubusercontent.com/wjxutopia/winter-coach/main/install.ps1 | 
 
 ## 文件地图
 
-SKILL.md（路由与原则）→ references/：rules-baseline（规则基线）、discrepancies（差异表）、playbook（规划/创作/节奏）、ideation（选题发散）、templates（五版模板）、checklist（预审清单）。
+SKILL.md（路由与原则）→ references/：rules-baseline（规则基线）、discrepancies（差异表）、playbook（规划/创作/节奏）、ideation（选题发散）、templates（五版模板）、checklist（预审清单）；VERSION（版本标识）。
 
 ## 边界与更新
 
-基线读取日期 2026-12-17；官方可修订规则，"最新"类问题我会先溯源再答。专业赛事（OPC/FDE）仅给 FAQ 级入口，详情先读官方赛事页。本 Skill 为个人参赛作品，非官方出品。
+基线读取日期 2026-12-17；官方可修订规则，"最新"类问题我会先溯源再答；奖池等时效性信息以官方最新公布为准。OPC/FDE 专业赛事不在指导范围，问及时仅给官方赛事规则链接。本 Skill 为个人参赛作品，非官方出品。
